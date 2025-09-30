@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History - VoiceInsist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="history-page">
+    <div class="container">
+        <header class="app-header">
+            <div class="logo">
+                <h1>Transaction History</h1>
+                <p>Your secure voice transactions</p>
+            </div>
+            <div class="back-btn" onclick="goBack()">
+                ← Back
+            </div>
+        </header>
+
+        <main class="history-container">
+            <!-- Voice Search -->
+            <div class="voice-search-section">
+                <button class="voice-search-btn" onclick="startVoiceSearch()">
+                    <div class="voice-btn-icon">
+                        <span class="pulse-dot"></span>
+                        <span class="mic-icon">🎤</span>
+                    </div>
+                    <span>Start Voice Search</span>
+                </button>
+                <p class="search-hint">Click button and wait for voice instructions</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="history-filters">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterTransactions('all')">All</button>
+                    <button class="filter-btn" onclick="filterTransactions('sent')">Sent</button>
+                    <button class="filter-btn" onclick="filterTransactions('received')">Received</button>
+                    <button class="filter-btn" onclick="filterTransactions('today')">Today</button>
+                </div>
+                <button class="clear-btn" onclick="clearFilters()">
+                    <span>🗑️</span>
+                    Clear
+                </button>
+            </div>
+
+            <!-- Transactions List -->
+            <div class="transactions-list">
+                <div class="transaction-item success">
+                    <div class="transaction-icon">
+                        <div class="icon-circle success">
+                            <span>✓</span>
+                        </div>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>Sent to John Doe</h4>
+                        <p class="transaction-meta">
+                            <span>Today, 14:30</span>
+                            <span>•</span>
+                            <span class="method voice">Voice Verified</span>
+                            <span>•</span>
+                            <span>ID: TX789012</span>
+                        </p>
+                        <p class="transaction-purpose">Loan repayment</p>
+                    </div>
+                    <div class="transaction-amount debit">
+                        -₹1,500.00
+                    </div>
+                </div>
+
+                <div class="transaction-item success">
+                    <div class="transaction-icon">
+                        <div class="icon-circle success">
+                            <span>✓</span>
+                        </div>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>Received from Jane Smith</h4>
+                        <p class="transaction-meta">
+                            <span>Jan 18, 10:15</span>
+                            <span>•</span>
+                            <span class="method otp">OTP Verified</span>
+                            <span>•</span>
+                            <span>ID: TX789011</span>
+                        </p>
+                        <p class="transaction-purpose">Gift payment</p>
+                    </div>
+                    <div class="transaction-amount credit">
+                        +₹5,000.00
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Voice Feedback -->
+        <div class="voice-feedback">
+            <div class="feedback-content">
+                <span class="feedback-icon">💬</span>
+                <span id="historyFeedback">Click "Start Voice Search" and wait for instructions</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function startVoiceSearch() {
+            startListeningWithDelay(
+                '📊 Voice search - Wait for instructions...',
+                'What transactions would you like to see? Say: show transactions for today, or show sent transactions, or show all transactions. I will listen after instructions.',
+                4000
+            );
+        }
+
+        function filterTransactions(filter) {
+            updateVoiceFeedback(`📊 Showing ${filter} transactions`);
+            speakText(`Showing ${filter} transactions`);
+        }
+
+        function clearFilters() {
+            updateVoiceFeedback('🗑️ Filters cleared');
+            speakText('All filters cleared');
+        }
+
+        // Initialize history page
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                speakText('Welcome to transaction history. Click the start voice search button and wait for instructions.');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

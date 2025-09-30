@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceInsist - Secure Voice Banking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="index-page">
+    <div class="security-header">
+        <div class="security-badge">
+            <span class="lock-icon">🔒</span>
+            <span>SECURE VOICE BANKING</span>
+        </div>
+        <div class="emergency-btn" onclick="emergencyLock()">
+            🚨 EMERGENCY LOCK
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="app-header">
+            <div class="logo">
+                <h1>VoiceInsist</h1>
+                <p>Bank with Your Voice - Secure & Accessible</p>
+            </div>
+            <div class="user-status">
+                <div class="status-indicator offline"></div>
+                <span>Voice Login Required</span>
+            </div>
+        </header>
+
+        <main class="voice-login-section">
+            <div class="voice-auth-card">
+                <div class="auth-header">
+                    <h2>Voice Identity Verification</h2>
+                    <p>Speak to authenticate securely</p>
+                </div>
+
+                <div class="voice-visualizer" id="voiceVisualizer">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+
+                <div class="voice-commands">
+                    <div class="command-card" onclick="startVoiceLogin()">
+                        <div class="command-icon">🎤</div>
+                        <div class="command-text">
+                            <h3>Voice Login</h3>
+                            <p>Say "Login to my account"</p>
+                        </div>
+                        <div class="command-status" id="loginStatus">Ready</div>
+                    </div>
+
+                    <div class="command-card" onclick="navigateTo('voice-enroll.html')">
+                        <div class="command-icon">👤</div>
+                        <div class="command-text">
+                            <h3>New User</h3>
+                            <p>Voice enrollment for security</p>
+                        </div>
+                        <div class="command-arrow">→</div>
+                    </div>
+                </div>
+
+                <div class="security-features">
+                    <h4>Security Features:</h4>
+                    <div class="features-grid">
+                        <div class="feature"><span class="feature-icon">🔊</span><span>Voice Biometrics</span></div>
+                        <div class="feature"><span class="feature-icon">📱</span><span>Auto OTP Backup</span></div>
+                        <div class="feature"><span class="feature-icon">🛡️</span><span>Two-Step Verification</span></div>
+                        <div class="feature"><span class="feature-icon">👁️</span><span>Accessibility Focused</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accessibility-panel">
+                <h3>Accessibility Settings</h3>
+                <div class="access-options">
+                    <button class="access-btn" onclick="toggleHighContrast()"><span>🌓</span>High Contrast</button>
+                    <button class="access-btn" onclick="increaseFontSize()"><span>🔍</span>Larger Text</button>
+                    <button class="access-btn" onclick="toggleVoiceFeedback()"><span>🔊</span>Voice Guidance</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="voice-feedback">
+        <div class="feedback-content">
+            <span class="feedback-icon">💬</span>
+            <span id="feedbackText">Say "Login to my account" to begin</span>
+        </div>
+    </div>
+
+    <div class="modal" id="otpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Enhanced Security Verification</h3>
+                <p>Voice recognition requires OTP verification</p>
+            </div>
+            <div class="otp-section">
+                <div class="otp-info">
+                    <span class="otp-icon">📱</span>
+                    <span>OTP sent to registered mobile: •••••••4321</span>
+                </div>
+                <div class="otp-input-container">
+                    <input type="text" maxlength="6" placeholder="Enter 6-digit OTP" id="otpInput">
+                    <button class="verify-btn" onclick="verifyOTP()">Verify OTP</button>
+                </div>
+                <div class="otp-timer">
+                    <span>OTP expires in: </span>
+                    <span id="otpTimer">02:00</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn-link" onclick="resendOTP()">Resend OTP</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

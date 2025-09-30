@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Enrollment - VoiceInsist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="voice-enroll-page">
+    <div class="container">
+        <header class="app-header">
+            <div class="logo">
+                <h1>VoiceInsist</h1>
+                <p>Create Your Voice Identity</p>
+            </div>
+            <div class="back-btn" onclick="goBack()">← Back</div>
+        </header>
+
+        <main class="enrollment-container">
+            <div class="enrollment-progress">
+                <div class="progress-steps">
+                    <div class="step active" data-step="1"><div class="step-number">1</div><span>Basic Info</span></div>
+                    <div class="step" data-step="2"><div class="step-number">2</div><span>Voice Sample 1</span></div>
+                    <div class="step" data-step="3"><div class="step-number">3</div><span>Voice Sample 2</span></div>
+                    <div class="step" data-step="4"><div class="step-number">4</div><span>Complete</span></div>
+                </div>
+            </div>
+
+            <!-- Step 1: Basic Information -->
+            <div class="enrollment-step active" id="step1">
+                <div class="step-header">
+                    <h2>Basic Information</h2>
+                    <p>Set up your account securely</p>
+                </div>
+
+                <div class="form-section">
+                    <div class="input-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" value="kamali">
+                    </div>
+                    <div class="input-group">
+                        <label for="phoneNumber">Mobile Number</label>
+                        <input type="tel" id="phoneNumber" placeholder="Enter your mobile number" value="6374977451">
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" value="kamalithennaru@example.com">
+                    </div>
+                </div>
+
+                <div class="demo-notice">
+                    <div class="notice-icon">💡</div>
+                    <p><strong>Demo Data Pre-filled:</strong> You can modify these details or use as is for testing</p>
+                </div>
+
+                <button class="btn-primary" onclick="validateStep1()">Continue to Voice Setup</button>
+            </div>
+
+            <!-- Step 2: Voice Sample 1 -->
+            <div class="enrollment-step" id="step2">
+                <div class="step-header">
+                    <h2>Voice Sample 1 - Security Phrase</h2>
+                    <p>Speak this phrase for login verification</p>
+                </div>
+
+                <div class="voice-sample-section">
+                    <div class="phrase-to-repeat">
+                        <div class="phrase-text">"My voice is my secure password"</div>
+                        <div class="phrase-instruction">Speak this phrase clearly when recording</div>
+                    </div>
+
+                    <div class="voice-recording-area">
+                        <div class="voice-visualizer" id="visualizer1">
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                        </div>
+
+                        <button class="record-btn" onclick="startRecording(1)" id="recordBtn1">
+                            <span class="btn-icon">🎤</span>Start Recording
+                        </button>
+
+                        <div class="recording-status" id="status1">
+                            Click "Start Recording" to begin
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button class="btn-secondary" onclick="previousStep(1)">Back</button>
+                    <button class="btn-primary" onclick="nextStep(3)" id="nextStep2" disabled>Continue to Next Sample</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Voice Sample 2 -->
+            <div class="enrollment-step" id="step3">
+                <div class="step-header">
+                    <h2>Voice Sample 2 - Transaction Phrase</h2>
+                    <p>Speak this phrase for transaction authorization</p>
+                </div>
+
+                <div class="voice-sample-section">
+                    <div class="phrase-to-repeat">
+                        <div class="phrase-text">"I authorize this transaction with my voice"</div>
+                        <div class="phrase-instruction">Speak this phrase clearly when recording</div>
+                    </div>
+
+                    <div class="voice-recording-area">
+                        <div class="voice-visualizer" id="visualizer2">
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                        </div>
+
+                        <button class="record-btn" onclick="startRecording(2)" id="recordBtn2">
+                            <span class="btn-icon">🎤</span>Start Recording
+                        </button>
+
+                        <div class="recording-status" id="status2">
+                            Click "Start Recording" to begin
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button class="btn-secondary" onclick="previousStep(2)">Back</button>
+                    <button class="btn-primary" onclick="nextStep(4)" id="nextStep3" disabled>Complete Enrollment</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Completion -->
+            <div class="enrollment-step" id="step4">
+                <div class="step-header">
+                    <h2>Enrollment Complete! 🎉</h2>
+                    <p>Your voice identity is ready for secure banking</p>
+                </div>
+
+                <div class="completion-section">
+                    <div class="success-animation">
+                        <div class="checkmark-circle">
+                            <div class="checkmark">✓</div>
+                        </div>
+                    </div>
+
+                    <div class="security-summary">
+                        <h3>Your Security Features:</h3>
+                        <div class="security-list">
+                            <div class="security-item"><span class="item-icon">🔊</span><span>Voice Biometric Authentication</span></div>
+                            <div class="security-item"><span class="item-icon">📱</span><span>Auto OTP Fallback</span></div>
+                            <div class="security-item"><span class="item-icon">🛡️</span><span>Two-Step Verification</span></div>
+                        </div>
+                    </div>
+
+                    <div class="demo-credentials">
+                        <h4>Demo Credentials for Testing:</h4>
+                        <div class="credentials-list">
+                            <div class="credential-item">
+                                <span class="cred-label">OTP for Login:</span>
+                                <span class="cred-value">12345</span>
+                            </div>
+                            <div class="credential-item">
+                                <span class="cred-label">Security Phrases:</span>
+                                <span class="cred-value">As recorded above</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="completeEnrollment()">Start Secure Banking</button>
+            </div>
+        </main>
+
+        <div class="voice-feedback">
+            <div class="feedback-content">
+                <span class="feedback-icon">💬</span>
+                <span id="enrollmentFeedback">Welcome to voice enrollment! Step 1: Verify your basic information</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let currentStep = 1;
+        let recording1Completed = false;
+        let recording2Completed = false;
+
+        function validateStep1() {
+            const name = document.getElementById('fullName').value;
+            const phone = document.getElementById('phoneNumber').value;
+            const email = document.getElementById('email').value;
+            
+            if (name && phone && email) {
+                nextStep(2);
+            } else {
+                updateVoiceFeedback('❌ Please fill all required fields');
+                speakText('Please fill all the required fields before continuing.');
+            }
+        }
+
+        function nextStep(step) {
+            if (step) currentStep = step;
+            else currentStep++;
+            updateEnrollmentStep();
+            updateVoiceFeedbackForStep();
+        }
+
+        function previousStep(step) {
+            if (step) currentStep = step;
+            else currentStep--;
+            updateEnrollmentStep();
+            updateVoiceFeedbackForStep();
+        }
+
+        function updateEnrollmentStep() {
+            // Hide all steps
+            document.querySelectorAll('.enrollment-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // Show current step
+            const currentStepElement = document.getElementById(`step${currentStep}`);
+            if (currentStepElement) {
+                currentStepElement.classList.add('active');
+            }
+            
+            // Update progress steps
+            document.querySelectorAll('.progress-steps .step').forEach((step, index) => {
+                if (index + 1 <= currentStep) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+        }
+
+        function updateVoiceFeedbackForStep() {
+            let message = '';
+            switch(currentStep) {
+                case 1:
+                    message = 'Step 1: Verify your basic information';
+                    break;
+                case 2:
+                    message = 'Step 2: Record your first voice sample for login';
+                    speakText('Please record your first voice sample. Say: My voice is my secure password');
+                    break;
+                case 3:
+                    message = 'Step 3: Record your second voice sample for transactions';
+                    speakText('Please record your second voice sample. Say: I authorize this transaction with my voice');
+                    break;
+                case 4:
+                    message = 'Enrollment complete! Ready for secure banking';
+                    speakText('Congratulations! Your voice enrollment is complete. You can now use voice commands for secure banking.');
+                    break;
+            }
+            updateVoiceFeedback(message);
+        }
+
+        function startRecording(phraseNumber) {
+            const btn = document.getElementById(`recordBtn${phraseNumber}`);
+            const status = document.getElementById(`status${phraseNumber}`);
+            const nextBtn = document.getElementById(`nextStep${phraseNumber + 1}`);
+            
+            if (btn && status) {
+                // Disable button and show recording state
+                btn.disabled = true;
+                btn.innerHTML = '<span class="btn-icon">🔴</span> Preparing...';
+                status.textContent = 'Getting ready to record...';
+                
+                updateVoiceFeedback(`🎤 Recording sample ${phraseNumber} starting soon...`);
+                
+                let countdown = 3;
+                const countdownInterval = setInterval(() => {
+                    if (countdown > 0) {
+                        btn.innerHTML = `<span class="btn-icon">🔴</span> Recording in ${countdown}...`;
+                        status.textContent = `Recording starts in ${countdown} seconds...`;
+                        updateVoiceFeedback(`🎤 Recording in ${countdown}...`);
+                        countdown--;
+                    } else {
+                        clearInterval(countdownInterval);
+                        
+                        // Start recording state
+                        btn.innerHTML = '<span class="btn-icon">🔴</span> RECORDING - SPEAK NOW!';
+                        status.textContent = 'RECORDING... Speak the phrase clearly now!';
+                        updateVoiceFeedback('🎤 RECORDING... Speak the phrase now!');
+                        
+                        // Animate visualizer
+                        animateEnrollmentVisualizer(phraseNumber, true);
+                        
+                        // Simulate recording for 4 seconds
+                        setTimeout(() => {
+                            // Recording completed
+                            btn.innerHTML = '<span class="btn-icon">✅</span> Recorded Successfully';
+                            status.textContent = 'Voice sample recorded successfully!';
+                            updateVoiceFeedback(`✅ Voice sample ${phraseNumber} recorded successfully`);
+                            
+                            // Mark as completed and enable next button
+                            if (phraseNumber === 1) {
+                                recording1Completed = true;
+                                document.getElementById('nextStep2').disabled = false;
+                            } else if (phraseNumber === 2) {
+                                recording2Completed = true;
+                                document.getElementById('nextStep3').disabled = false;
+                            }
+                            
+                            // Stop visualizer animation
+                            animateEnrollmentVisualizer(phraseNumber, false);
+                            
+                            speakText(`Voice sample ${phraseNumber} recorded successfully. You may continue to the next step.`);
+                            
+                        }, 4000); // 4 seconds recording time
+                    }
+                }, 1000);
+            }
+        }
+
+        function animateEnrollmentVisualizer(phraseNumber, active) {
+            const visualizer = document.getElementById(`visualizer${phraseNumber}`);
+            if (!visualizer) return;
+            
+            const bars = visualizer.querySelectorAll('.bar');
+            bars.forEach((bar, index) => {
+                if (active) {
+                    bar.style.animation = `voicePulse 1.5s infinite ease-in-out ${index * 0.1}s`;
+                } else {
+                    bar.style.animation = 'none';
+                    bar.style.height = '5px';
+                }
+            });
+        }
+
+        function completeEnrollment() {
+            // Save enrollment data
+            const userData = {
+                name: document.getElementById('fullName').value,
+                phone: document.getElementById('phoneNumber').value,
+                email: document.getElementById('email').value,
+                voiceEnrolled: true,
+                enrollmentDate: new Date().toISOString()
+            };
+            localStorage.setItem('voiceInsistUser', JSON.stringify(userData));
+            
+            updateVoiceFeedback('🎉 Enrollment complete! Redirecting to login...');
+            speakText('Voice enrollment completed successfully! You will now be redirected to the login page.');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 3000);
+        }
+
+        // Initialize enrollment page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateEnrollmentStep();
+            setTimeout(() => {
+                speakText('Welcome to voice enrollment. Demo data has been pre-filled. Please verify your information and click continue.');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

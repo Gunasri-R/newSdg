@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts - VoiceInsist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">VoiceInsist</h1>
+            <p class="tagline">Your Contacts</p>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn" onclick="navigateTo('index.html')">Home</button>
+            <button class="nav-btn" onclick="navigateTo('transaction.html')">Send Money</button>
+            <button class="nav-btn" onclick="navigateTo('history.html')">Transaction History</button>
+        </nav>
+
+        <main>
+            <h2>Your Contacts</h2>
+            
+            <div class="voice-control-panel">
+                <button id="voiceSearchBtn" class="voice-btn">
+                    <span class="mic-icon">🎤</span>
+                    Voice Search Contact
+                </button>
+                <button class="btn" onclick="showAddContactForm()">Add New Contact</button>
+            </div>
+
+            <div id="contactsList" class="contacts-grid">
+                <!-- Contacts will be loaded dynamically -->
+            </div>
+
+            <!-- Add Contact Form -->
+            <div id="addContactForm" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <h3>Add New Contact</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Name</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Phone Number</label>
+                            <input type="tel" id="contactPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactAccount">Account Number</label>
+                            <input type="text" id="contactAccount" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactBank">Bank Name</label>
+                            <input type="text" id="contactBank" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn secondary" onclick="hideAddContactForm()">Cancel</button>
+                            <button type="submit" class="btn primary">Save Contact</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Say "Help" for voice assistance</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Load contacts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadContacts();
+        });
+
+        function loadContacts() {
+            // In a real app, this would fetch from contacts.json
+            const contacts = [
+                { id: 1, name: "John Doe", phone: "9876543210", account: "XXXXX7890", bank: "State Bank" },
+                { id: 2, name: "Jane Smith", phone: "9876543211", account: "XXXXX4321", bank: "National Bank" },
+                { id: 3, name: "Robert Johnson", phone: "9876543212", account: "XXXXX1234", bank: "Global Bank" }
+            ];
+
+            const contactsList = document.getElementById('contactsList');
+            contactsList.innerHTML = '';
+
+            contacts.forEach(contact => {
+                const contactCard = document.createElement('div');
+                contactCard.className = 'contact-card';
+                contactCard.innerHTML = `
+                    <div class="contact-avatar">${contact.name.charAt(0)}</div>
+                    <div class="contact-info">
+                        <h3>${contact.name}</h3>
+                        <p>${contact.phone}</p>
+                        <p>${contact.bank} - ${contact.account}</p>
+                    </div>
+                    <button class="btn small" onclick="sendToContact(${contact.id})">Send Money</button>
+                `;
+                contactsList.appendChild(contactCard);
+            });
+        }
+
+        function showAddContactForm() {
+            document.getElementById('addContactForm').style.display = 'block';
+        }
+
+        function hideAddContactForm() {
+            document.getElementById('addContactForm').style.display = 'none';
+        }
+
+        function sendToContact(contactId) {
+            // Store selected contact and navigate to transaction page
+            localStorage.setItem('selectedContact', contactId);
+            navigateTo('transaction.html');
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Save contact logic here
+            hideAddContactForm();
+            loadContacts(); // Reload contacts
+        });
+    </script>
+</body>
+</html>

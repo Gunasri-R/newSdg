@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Money - VoiceInsist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="send-money-page">
+    <div class="security-header">
+        <div class="security-badge active">
+            <span class="lock-icon">🔒</span>
+            <span>SECURE VOICE TRANSACTION</span>
+        </div>
+        <div class="emergency-btn" onclick="emergencyLock()">
+            🚨 EMERGENCY LOCK
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="app-header">
+            <div class="logo">
+                <h1>Send Money</h1>
+                <p>Secure voice-controlled transfers</p>
+            </div>
+            <div class="user-status">
+                <div class="status-indicator online"></div>
+                <span>Voice Verified</span>
+            </div>
+        </header>
+
+        <main class="transaction-flow">
+            <!-- Step 1: Recipient Selection -->
+            <div class="transaction-step active" id="step1">
+                <div class="step-indicator">
+                    <div class="step-dot active">1</div>
+                    <div class="step-line"></div>
+                    <div class="step-dot">2</div>
+                    <div class="step-line"></div>
+                    <div class="step-dot">3</div>
+                </div>
+
+                <div class="step-content">
+                    <h2>Select Recipient by Voice</h2>
+                    <p>Click button and wait for instructions</p>
+
+                    <div class="voice-command-area">
+                        <button class="voice-command-btn" onclick="startRecipientSelection()">
+                            <div class="voice-btn-icon">
+                                <span class="pulse-dot"></span>
+                                <span class="mic-icon">🎤</span>
+                            </div>
+                            <span>Start Voice Transaction</span>
+                        </button>
+
+                        <div class="command-examples">
+                            <p>After instructions, say:</p>
+                            <ul>
+                                <li>"Send money to John 1000 rupees"</li>
+                                <li>"Transfer to mobile number 500 rupees"</li>
+                                <li>"Pay electricity bill 2000 rupees"</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="selected-recipient" id="selectedRecipient">
+                        <div id="recipientResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Amount Entry -->
+            <div class="transaction-step" id="step2">
+                <div class="step-indicator">
+                    <div class="step-dot completed">1</div>
+                    <div class="step-line completed"></div>
+                    <div class="step-dot active">2</div>
+                    <div class="step-line"></div>
+                    <div class="step-dot">3</div>
+                </div>
+
+                <div class="step-content">
+                    <h2>Confirm Amount</h2>
+                    <p>Verify the transaction amount</p>
+
+                    <div class="voice-command-area">
+                        <div class="amount-display">
+                            <span class="currency">₹</span>
+                            <span id="amountValue">0</span>
+                        </div>
+
+                        <button class="voice-command-btn" onclick="startVoiceVerification()">
+                            <div class="voice-btn-icon">
+                                <span class="pulse-dot"></span>
+                                <span class="mic-icon">🔐</span>
+                            </div>
+                            <span>Confirm & Verify Voice</span>
+                        </button>
+                    </div>
+
+                    <div class="quick-amounts">
+                        <button class="quick-amount" onclick="setAmount(100)">₹100</button>
+                        <button class="quick-amount" onclick="setAmount(500)">₹500</button>
+                        <button class="quick-amount" onclick="setAmount(1000)">₹1,000</button>
+                        <button class="quick-amount" onclick="setAmount(2000)">₹2,000</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Voice Verification -->
+            <div class="transaction-step" id="step3">
+                <div class="step-indicator">
+                    <div class="step-dot completed">1</div>
+                    <div class="step-line completed"></div>
+                    <div class="step-dot completed">2</div>
+                    <div class="step-line completed"></div>
+                    <div class="step-dot active">3</div>
+                </div>
+
+                <div class="step-content">
+                    <h2>Voice Security Verification</h2>
+                    <p>Verify your identity with voice biometrics</p>
+
+                    <div class="security-notice">
+                        <div class="notice-icon">⚠️</div>
+                        <p>If voice verification fails, OTP will be auto-sent to your mobile</p>
+                    </div>
+
+                    <div class="voice-verification-area">
+                        <button class="voice-verify-btn" onclick="startVoiceVerification()">
+                            <div class="voice-btn-icon">
+                                <span class="pulse-dot"></span>
+                                <span class="mic-icon">🔐</span>
+                            </div>
+                            <span>Start Voice Verification</span>
+                        </button>
+
+                        <div class="verification-status" id="verificationStatus">
+                            Click button and wait for instructions
+                        </div>
+                    </div>
+
+                    <!-- OTP Fallback -->
+                    <div class="otp-fallback" id="otpFallback" style="display: none;">
+                        <div class="otp-info">
+                            <span class="otp-icon">📱</span>
+                            <span>OTP sent to your registered mobile: 12345</span>
+                        </div>
+                        <input type="text" maxlength="6" placeholder="Enter OTP" id="transactionOTP">
+                        <button class="btn-primary" onclick="verifyTransactionOTP()">Verify & Transfer</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Transaction Summary -->
+        <div class="transaction-summary" id="transactionSummary">
+            <h3>Transaction Summary</h3>
+            <div class="summary-details">
+                <div class="detail-row">
+                    <span>To:</span>
+                    <span id="summaryRecipient">-</span>
+                </div>
+                <div class="detail-row">
+                    <span>Amount:</span>
+                    <span id="summaryAmount">₹0</span>
+                </div>
+                <div class="detail-row">
+                    <span>Method:</span>
+                    <span id="summaryMethod">Voice Verification</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="transaction-nav">
+            <button class="btn-secondary" onclick="previousTransactionStep()" id="prevBtn">Back</button>
+            <button class="btn-primary" onclick="nextTransactionStep()" id="nextBtn">Next</button>
+        </div>
+    </div>
+
+    <!-- Voice Feedback -->
+    <div class="voice-feedback">
+        <div class="feedback-content">
+            <span class="feedback-icon">💬</span>
+            <span id="transactionFeedback">Click "Start Voice Transaction" and wait for instructions</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function startRecipientSelection() {
+            startListeningWithDelay(
+                '💸 Send money - Wait for instructions...',
+                'Please say: Send money to recipient name amount rupees. Example: Send money to John 1000 rupees. I will listen after instructions.',
+                5000
+            );
+        }
+
+        function setAmount(amount) {
+            window.currentTransaction.amount = amount;
+            document.getElementById('amountValue').textContent = amount.toLocaleString();
+            updateTransactionSummary();
+            updateVoiceFeedback(`💰 Amount set to ₹${amount}`);
+        }
+
+        function updateTransactionSummary() {
+            document.getElementById('summaryRecipient').textContent = window.currentTransaction.recipient || '-';
+            document.getElementById('summaryAmount').textContent = window.currentTransaction.amount ? `₹${window.currentTransaction.amount}` : '₹0';
+        }
+
+        function nextTransactionStep() {
+            if (window.currentTransactionStep < 3) {
+                window.currentTransactionStep++;
+                updateTransactionStep();
+            }
+        }
+
+        function previousTransactionStep() {
+            if (window.currentTransactionStep > 1) {
+                window.currentTransactionStep--;
+                updateTransactionStep();
+            }
+        }
+
+        function updateTransactionStep() {
+            document.querySelectorAll('.transaction-step').forEach(step => step.classList.remove('active'));
+            document.getElementById(`step${window.currentTransactionStep}`).classList.add('active');
+            
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            if (prevBtn) prevBtn.disabled = window.currentTransactionStep === 1;
+            if (nextBtn) nextBtn.textContent = window.currentTransactionStep === 3 ? 'Complete' : 'Next';
+        }
+
+        function verifyTransactionOTP() {
+            const otp = document.getElementById('transactionOTP').value;
+            if (otp === '12345') {
+                updateVoiceFeedback('✅ OTP verified! Transaction completed');
+                speakText('OTP verification successful. Transaction completed.');
+                setTimeout(() => window.location.href = 'success.html', 2000);
+            } else {
+                updateVoiceFeedback('❌ Invalid OTP. Please try again.');
+                speakText('Invalid OTP. Please try again.');
+            }
+        }
+
+        // Initialize send money page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTransactionSummary();
+            setTimeout(() => {
+                speakText('Welcome to send money. Click the start voice transaction button and wait for instructions.');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

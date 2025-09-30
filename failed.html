@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Failed - VoiceInsist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="failed-page">
+    <div class="container">
+        <div class="failed-animation">
+            <div class="cross-circle">
+                <div class="cross">✗</div>
+            </div>
+        </div>
+
+        <div class="failed-content">
+            <h1>Transaction Failed</h1>
+            <p class="failed-message">Voice verification failed - Security mismatch detected</p>
+
+            <div class="failure-details">
+                <div class="failure-reason">
+                    <h3>Security Alert</h3>
+                    <p>Voice biometrics did not match your enrolled voice pattern.</p>
+                    <p class="security-warning">This could indicate unauthorized access attempt.</p>
+                </div>
+
+                <div class="security-actions">
+                    <div class="action-item">
+                        <span class="action-icon">📱</span>
+                        <div class="action-text">
+                            <strong>OTP Sent: 12345</strong>
+                            <span>Check your registered mobile for OTP</span>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <span class="action-icon">🔒</span>
+                        <div class="action-text">
+                            <strong>Account Protected</strong>
+                            <span>Transaction blocked automatically</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-primary" onclick="retryTransaction()">
+                    <span>🔄</span>
+                    Try Again with OTP
+                </button>
+                <button class="btn-secondary" onclick="navigateTo('index.html')">
+                    <span>🏠</span>
+                    Back to Home
+                </button>
+                <button class="btn-emergency" onclick="emergencyLock()">
+                    <span>🚨</span>
+                    Emergency Lock Account
+                </button>
+            </div>
+
+            <div class="contact-support">
+                <p>If this wasn't you, contact support immediately:</p>
+                <button class="support-btn" onclick="contactSupport()">
+                    <span>📞</span>
+                    Call Security Support
+                </button>
+            </div>
+        </div>
+
+        <!-- Voice Feedback -->
+        <div class="voice-feedback">
+            <div class="feedback-content">
+                <span class="feedback-icon">💬</span>
+                <span>Transaction failed. Voice verification mismatch detected. OTP sent to your mobile for alternative verification.</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function retryTransaction() {
+            window.location.href = 'send-money.html';
+        }
+
+        function contactSupport() {
+            alert('Security Support: 1800-123-4567\nPlease call this number for immediate assistance.');
+        }
+
+        setTimeout(() => {
+            speakText('Transaction failed. Voice verification did not match. For security, the transaction has been blocked. OTP 1 2 3 4 5 has been sent to your registered mobile number for alternative verification.');
+        }, 1000);
+    </script>
+</body>
+</html>
